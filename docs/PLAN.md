@@ -1,6 +1,7 @@
 # Plan d'action — Bookshelving : suivi de mes lectures par scan ISBN
 
-> Statut : plan validé à implémenter. Rédigé le 23/12/2026.
+> Statut : plan validé à implémenter. Rédigé le 23/12/2026, décisions ajoutées le 24/12/2026
+> (ajout sur confirmation, base vierge).
 > La version « bibliothèque Stephen King » est conservée telle quelle dans la branche
 > [`backup/stephen-king`](https://github.com/emyxam/bookshelving/tree/backup/stephen-king).
 
@@ -18,9 +19,9 @@ leur code-barres ISBN avec le téléphone** : romans, BD, mangas, essais… Aucu
 | ISBN introuvable dans tous les catalogues | « Livre non référencé » | Formulaire court pré-rempli avec l'ISBN (titre, auteur) pour l'ajouter à la main |
 | Code qui n'est pas un ISBN (978/979) | « Ce n'est pas un ISBN » | Rien, la caméra reprend |
 
-**Point à trancher :** pour un livre inconnu, ajout **automatique** dès le scan, ou **confirmation**
-par un appui (proposé par défaut, pour éviter d'ajouter un livre scanné par erreur) ? Les deux peuvent
-coexister via un réglage « ajout automatique ».
+**Décidé (24/12/2026) :** un livre nouveau est ajouté **uniquement après confirmation par un appui**
+sur « Ajouter à mes lectures » — pas d'ajout automatique au scan, pour éviter d'ajouter un livre scanné
+par erreur.
 
 ## 2. Les mangas sont-ils scannables ? — Vérifié : oui
 
@@ -138,8 +139,8 @@ Chaque lot = une branche `feature/<n°>-<sujet>` depuis `main`, testée, puis fu
 ### Lot 3 — Mes lectures
 - Entité `ReadBook` par ISBN, `LibraryService` (ajouter, retirer, est-déjà-lu, lister).
 - Pages `/library`, `/library/{isbn}`, ajout manuel.
-- Migration : les lectures déjà enregistrées (ids Stephen King) ne sont pas reprises — base vierge
-  (à confirmer ; sinon script de migration via les ISBN de l'API Stephen King).
+- **Décidé (24/12/2026) : base vierge.** Les lectures cochées dans la version Stephen King ne sont pas
+  reprises ; pas de script de migration. Le fichier `data/reading.mv.db` existant peut être supprimé.
 - **Terminé quand** : ajout, consultation, recherche, suppression fonctionnent ; tests du service.
 
 ### Lot 4 — Scan : « je connais / je ne connais pas »
