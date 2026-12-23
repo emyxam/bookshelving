@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' · Stephen King'">Stephen King</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:fragment="header" class="site-header">
+    <a th:href="@{/books}" class="brand">📚 Bibliothèque Stephen King</a>
+    <nav>
+        <a th:href="@{/books}">Livres</a>
+        <a th:href="@{/books(status='read')}">Mes lectures</a>
+        <a th:href="@{/scan}" class="nav-scan">📷 Scanner</a>
+    </nav>
+</header>
+<footer th:fragment="footer" class="site-footer">
+    Données : <a href="https://stephen-king-api.onrender.com/docs" target="_blank" rel="noopener">Stephen King API</a>
+    · ISBN et couvertures : <a href="https://openlibrary.org" target="_blank" rel="noopener">Open Library</a>
+</footer>
+</body>
+</html>

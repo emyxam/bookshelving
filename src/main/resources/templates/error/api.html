@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Erreur')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
+    <h1>L'API Stephen King ne répond pas</h1>
+    <p>Le service distant est peut-être en train de se réveiller (hébergement gratuit). Réessayez dans quelques secondes.</p>
+    <p><a th:href="@{/books}">Réessayer</a></p>
+    <details>
+        <summary>Détail technique</summary>
+        <pre th:text="${message}"></pre>
+    </details>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

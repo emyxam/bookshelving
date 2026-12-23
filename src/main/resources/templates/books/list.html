@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Livres')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
+    <h1>Les livres de Stephen King</h1>
+
+    <div class="progress" th:with="pct=${total > 0 ? readCount * 100 / total : 0}">
+        <div class="progress-label">
+            <strong th:text="${readCount} + ' / ' + ${total}">12 / 68</strong> livres lus
+            (<span th:text="${pct} + ' %'">17 %</span>)
+        </div>
+        <div class="progress-bar"><div class="progress-fill" th:style="'width:' + ${pct} + '%'"></div></div>
+    </div>
+
+    <form th:action="@{/books}" method="get" class="toolbar">
+        <input type="search" name="q" th:value="${q}" placeholder="Rechercher un titre…" aria-label="Rechercher un titre">
+        <select name="status" aria-label="Statut de lecture" onchange="this.form.submit()">
+            <option value="all" th:selected="${status == 'all'}">Tous</option>
+            <option value="read" th:selected="${status == 'read'}">Lus</option>
+            <option value="unread" th:selected="${status == 'unread'}">Pas encore lus</option>
+        </select>
+        <select name="sort" aria-label="Trier par" onchange="this.form.submit()">
+            <option value="year" th:selected="${sort == 'year'}">Année de parution</option>
+            <option value="title" th:selected="${sort == 'title'}">Titre (A→Z)</option>
+            <option value="pages" th:selected="${sort == 'pages'}">Nombre de pages</option>
+        </select>
+        <button type="submit">Rechercher</button>
+    </form>
+
+    <p class="count" th:text="${#lists.size(books)} + ' livre(s)'">68 livre(s)</p>
+
+    <p th:if="${#lists.isEmpty(books)}" class="empty">Aucun livre ne correspond à votre recherche.</p>
+
+    <table th:unless="${#lists.isEmpty(books)}" class="books">
+        <thead>
+        <tr>
+            <th class="col-read">Lu</th>
+            <th>Année</th>
+            <th>Titre</th>
+            <th class="col-publisher">Éditeur</th>
+            <th class="num">Pages</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="book : ${books}" th:classappend="${readIds.contains(book.id)} ? 'is-read'">
+            <td class="col-read">
+                <form th:if="${readIds.contains(book.id)}" th:action="@{/books/{id}/unread(id=${book.id})}" method="post">
+                    <input type="hidden" name="back" th:value="${back}">
+                    <button type="submit" class="check checked" title="Marquer comme non lu" aria-label="Marquer comme non lu">✓</button>
+                </form>
+                <form th:unless="${readIds.contains(book.id)}" th:action="@{/books/{id}/read(id=${book.id})}" method="post">
+                    <input type="hidden" name="back" th:value="${back}">
+                    <button type="submit" class="check" title="Marquer comme lu" aria-label="Marquer comme lu"></button>
+                </form>
+            </td>
+            <td th:text="${book.year}">1974</td>
+            <td><a th:href="@{/books/{id}(id=${book.id})}" th:text="${book.title}">Carrie</a></td>
+            <td class="col-publisher" th:text="${book.publisher}">Doubleday</td>
+            <td class="num" th:text="${book.pages}">199</td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${book.title})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
+    <p><a th:href="@{/books}">← Retour à la liste</a></p>
+
+    <article class="book">
+        <img th:if="${book.coverUrl() != null}" th:src="${book.coverUrl()}" th:alt="'Couverture de ' + ${book.title}"
+             class="cover" onerror="this.remove()">
+
+        <div>
+            <h1 th:text="${book.title}">Carrie</h1>
+            <dl class="facts">
+                <dt>Année</dt><dd th:text="${book.year}">1974</dd>
+                <dt>Éditeur</dt><dd th:text="${book.publisher}">Doubleday</dd>
+                <dt>Pages</dt><dd th:text="${book.pages}">199</dd>
+                <dt>ISBN</dt><dd th:text="${book.isbn}">978-0-385-08695-0</dd>
+            </dl>
+
+            <div class="read-status">
+                <form th:if="${readEntry != null}" th:action="@{/books/{id}/unread(id=${book.id})}" method="post">
+                    <p class="read-badge">✓ Lu, coché le
+                        <span th:text="${#temporals.format(readEntry.readAt, 'dd/MM/yyyy')}">01/01/2026</span></p>
+                    <button type="submit" class="btn-secondary">Marquer comme non lu</button>
+                </form>
+                <form th:if="${readEntry == null}" th:action="@{/books/{id}/read(id=${book.id})}" method="post">
+                    <button type="submit">✓ Marquer comme lu</button>
+                </form>
+            </div>
+        </div>
+    </article>
+
+    <section th:unless="${#lists.isEmpty(book.notes)}">
+        <h2>Distinctions et notes</h2>
+        <ul><li th:each="note : ${book.notes}" th:text="${note}">Note</li></ul>
+    </section>
+
+    <section th:unless="${#lists.isEmpty(book.protagonists)}">
+        <h2>Protagonistes</h2>
+        <ul class="tags"><li th:each="c : ${book.protagonists}" th:text="${c.name}">Ben Mears</li></ul>
+    </section>
+
+    <section th:unless="${#lists.isEmpty(book.villains)}">
+        <h2>Méchants</h2>
+        <ul class="tags">
+            <li th:each="v : ${book.villains}">
+                <span th:text="${v.name}">Kurt Barlow</span>
+                <small th:if="${v.role}" th:text="'(' + ${v.role} + ')'">(antagonist)</small>
+            </li>
+        </ul>
+    </section>
+
+    <section th:unless="${#lists.isEmpty(book.places)}">
+        <h2>Lieux</h2>
+        <ul class="tags"><li th:each="p : ${book.places}" th:text="${p.name}">Maine</li></ul>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

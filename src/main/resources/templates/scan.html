@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Scanner un livre')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container scan-page">
+    <h1>Scanner un livre</h1>
+    <p class="muted">Montrez le <strong>code-barres au dos du livre</strong> (ISBN, qui commence par 978 ou 979).
+        Les éditions françaises et poche sont reconnues.</p>
+
+    <!-- 1. Caméra en direct (https ou localhost uniquement) -->
+    <section id="live-section">
+        <div class="viewfinder">
+            <video id="video" playsinline muted></video>
+            <div class="aim"></div>
+        </div>
+        <div class="actions">
+            <button type="button" id="start-btn">📷 Démarrer la caméra</button>
+            <button type="button" id="stop-btn" class="btn-secondary" hidden>Arrêter</button>
+        </div>
+    </section>
+
+    <p id="insecure-warning" class="warning" hidden>
+        La caméra en direct n'est disponible qu'en <strong>https</strong> : lancez l'application avec le profil
+        <code>https</code> (voir README), ou prenez une photo du code-barres ci-dessous.
+    </p>
+
+    <!-- 2. Photo : marche aussi en http, ouvre l'appareil photo sur mobile -->
+    <section class="alt">
+        <label class="file-btn">
+            🖼️ Prendre une photo du code-barres
+            <input type="file" id="photo-input" accept="image/*" capture="environment" hidden>
+        </label>
+    </section>
+
+    <!-- 3. Saisie manuelle -->
+    <form id="manual-form" class="toolbar">
+        <input type="text" id="manual-isbn" inputmode="numeric" placeholder="…ou tapez l'ISBN" aria-label="ISBN">
+        <button type="submit">Chercher</button>
+    </form>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+    <div id="result"></div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+<script th:src="@{/js/vendor/zxing-browser.min.js}"></script>
+<script th:src="@{/js/scan.js}"></script>
+</body>
+</html>
